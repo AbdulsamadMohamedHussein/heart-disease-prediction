@@ -1,0 +1,14 @@
+MODEL: CatBoost (M11)
+=====================
+
+Accuracy: 0.7869
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.86      0.64      0.73        28
+           1       0.75      0.91      0.82        33
+
+    accuracy                           0.79        61
+   macro avg       0.80      0.78      0.78        61
+weighted avg       0.80      0.79      0.78        61

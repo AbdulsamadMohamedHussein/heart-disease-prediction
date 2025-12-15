@@ -1,0 +1,14 @@
+MODEL: AdaBoost (M7)
+=====================
+
+Accuracy: 0.8525
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.95      0.71      0.82        28
+           1       0.80      0.97      0.88        33
+
+    accuracy                           0.85        61
+   macro avg       0.88      0.84      0.85        61
+weighted avg       0.87      0.85      0.85        61

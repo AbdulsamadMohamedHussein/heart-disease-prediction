@@ -1,0 +1,14 @@
+MODEL: Extra Trees (M8)
+=======================
+
+Accuracy: 0.8361
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.91      0.71      0.80        28
+           1       0.79      0.94      0.86        33
+
+    accuracy                           0.84        61
+   macro avg       0.85      0.83      0.83        61
+weighted avg       0.85      0.84      0.83        61
