@@ -1,3 +1,10 @@
+from pathlib import Path
+
+# Resolve the dataset and output files relative to this script,
+# so the model can be run from any working directory.
+HERE = Path(__file__).resolve().parent
+DATA_DIR = HERE.parents[1]  # repository root
+
 # ======================================
 # LOGISTIC REGRESSION - TRAINING SCRIPT
 # ======================================
@@ -10,7 +17,7 @@ from sklearn.preprocessing import StandardScaler
 # -------------------------------
 # Load training data
 # -------------------------------
-train_data = pd.read_excel("../../Heart.CSV/heart_train.xlsx")
+train_data = pd.read_excel(DATA_DIR / "heart_train.xlsx")
 
 X_train = train_data.drop("target", axis=1)
 y_train = train_data["target"]
@@ -36,7 +43,7 @@ lr_model.fit(X_train_scaled, y_train)
 # -------------------------------
 # Save model & scaler
 # -------------------------------
-joblib.dump(lr_model, "Logistic_Regression_model.pkl")
-joblib.dump(scaler, "Logistic_Regression_scaler.pkl")
+joblib.dump(lr_model, HERE / "Logistic_Regression_model.pkl")
+joblib.dump(scaler, HERE / "Logistic_Regression_scaler.pkl")
 
 print("✅ Logistic Regression model trained and saved successfully.")

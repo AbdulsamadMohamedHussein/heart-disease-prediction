@@ -1,3 +1,10 @@
+from pathlib import Path
+
+# Resolve the dataset and output files relative to this script,
+# so the model can be run from any working directory.
+HERE = Path(__file__).resolve().parent
+DATA_DIR = HERE.parents[1]  # repository root
+
 # ======================================
 # CATBOOST - TRAINING SCRIPT
 # ======================================
@@ -9,7 +16,7 @@ from catboost import CatBoostClassifier
 # -------------------------------
 # Load training data
 # -------------------------------
-train_data = pd.read_excel("../../Heart.CSV/heart_train.xlsx")
+train_data = pd.read_excel(DATA_DIR / "heart_train.xlsx")
 
 X_train = train_data.drop("target", axis=1)
 y_train = train_data["target"]
@@ -23,7 +30,8 @@ cat_model = CatBoostClassifier(
     depth=6,
     loss_function="Logloss",
     random_state=42,
-    verbose=False
+    verbose=False,
+    train_dir=str(HERE / "catboost_info")
 )
 
 cat_model.fit(X_train, y_train)
@@ -31,6 +39,6 @@ cat_model.fit(X_train, y_train)
 # -------------------------------
 # Save trained model
 # -------------------------------
-joblib.dump(cat_model, "CatBoost_model.pkl")
+joblib.dump(cat_model, HERE / "CatBoost_model.pkl")
 
 print("✅ CatBoost model trained and saved successfully.")

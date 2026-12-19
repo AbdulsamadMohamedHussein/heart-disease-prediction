@@ -1,3 +1,10 @@
+from pathlib import Path
+
+# Resolve the dataset and output files relative to this script,
+# so the model can be run from any working directory.
+HERE = Path(__file__).resolve().parent
+DATA_DIR = HERE.parents[1]  # repository root
+
 # ======================================
 # EXTRA TREES - TRAINING SCRIPT
 # ======================================
@@ -9,7 +16,7 @@ from sklearn.ensemble import ExtraTreesClassifier
 # -------------------------------
 # Load training data
 # -------------------------------
-train_data = pd.read_excel("../../Heart.CSV/heart_train.xlsx")
+train_data = pd.read_excel(DATA_DIR / "heart_train.xlsx")
 
 X_train = train_data.drop("target", axis=1)
 y_train = train_data["target"]
@@ -30,6 +37,6 @@ et_model.fit(X_train, y_train)
 # -------------------------------
 # Save trained model
 # -------------------------------
-joblib.dump(et_model, "Extra_Trees_model.pkl")
+joblib.dump(et_model, HERE / "Extra_Trees_model.pkl")
 
 print("✅ Extra Trees model trained and saved successfully.")

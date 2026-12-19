@@ -1,3 +1,10 @@
+from pathlib import Path
+
+# Resolve the dataset and output files relative to this script,
+# so the model can be run from any working directory.
+HERE = Path(__file__).resolve().parent
+DATA_DIR = HERE.parents[1]  # repository root
+
 # ======================================
 # XGBOOST - TRAINING SCRIPT
 # ======================================
@@ -9,7 +16,7 @@ from xgboost import XGBClassifier
 # -------------------------------
 # Load training data
 # -------------------------------
-train_data = pd.read_excel("../../Heart.CSV/heart_train.xlsx")
+train_data = pd.read_excel(DATA_DIR / "heart_train.xlsx")
 
 X_train = train_data.drop("target", axis=1)
 y_train = train_data["target"]
@@ -32,6 +39,6 @@ xgb_model.fit(X_train, y_train)
 # -------------------------------
 # Save trained model
 # -------------------------------
-joblib.dump(xgb_model, "XGBoost_model.pkl")
+joblib.dump(xgb_model, HERE / "XGBoost_model.pkl")
 
 print("✅ XGBoost model trained and saved successfully.")

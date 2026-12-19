@@ -1,3 +1,10 @@
+from pathlib import Path
+
+# Resolve the dataset and output files relative to this script,
+# so the model can be run from any working directory.
+HERE = Path(__file__).resolve().parent
+DATA_DIR = HERE.parents[1]  # repository root
+
 # ================================
 # SVM - TRAINING SCRIPT
 # ================================
@@ -10,7 +17,7 @@ from sklearn.preprocessing import StandardScaler
 # -------------------------------
 # Load training data
 # -------------------------------
-train_data = pd.read_excel("../../Heart.CSV/heart_train.xlsx")
+train_data = pd.read_excel(DATA_DIR / "heart_train.xlsx")
 
 X_train = train_data.drop("target", axis=1)
 y_train = train_data["target"]
@@ -30,7 +37,7 @@ svm_model.fit(X_train_scaled, y_train)
 # -------------------------------
 # Save model & scaler
 # -------------------------------
-joblib.dump(svm_model, "SVM_model.pkl")
-joblib.dump(scaler, "SVM_scaler.pkl")
+joblib.dump(svm_model, HERE / "SVM_model.pkl")
+joblib.dump(scaler, HERE / "SVM_scaler.pkl")
 
 print("✅ SVM model trained and saved successfully.")
