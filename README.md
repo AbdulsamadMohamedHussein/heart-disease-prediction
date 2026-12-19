@@ -122,20 +122,20 @@ The EDA covers age, cholesterol and heart-rate distributions, sex / chest-pain b
 
 ## Models
 
-Every model lives in its own folder under [`models/`](models) with a `_train.py` and `_test.py` pair
-(a few use dot notation, e.g. `KNN.train.py`).
+Every model lives in its own folder under [`models/`](models), named `M<n>_<Model>`, and always holds a
+`<Model>_train.py` / `<Model>_test.py` pair.
 
 | ID | Folder | Estimator configuration | Scaling |
 |---|---|---|---|
-| M1 | `M1_Decision Tree` | `DecisionTreeClassifier(random_state=42)` | — |
-| M2 | `M2_Random Forest` | `n_estimators=200, max_depth=10` | — |
+| M1 | `M1_Decision_Tree` | `DecisionTreeClassifier(random_state=42)` | — |
+| M2 | `M2_Random_Forest` | `n_estimators=200, max_depth=10` | — |
 | M3 | `M3_KNN` | `KNeighborsClassifier(n_neighbors=5)` | StandardScaler |
-| M4 | `M4` | `SVC(kernel="rbf", C=1)` | StandardScaler |
-| M5 | `M5_Gradient Boosting Classifier` | `n_estimators=200, learning_rate=0.05, max_depth=3` | — |
-| M6 | `M6_XGBoost Classifier` | `n_estimators=300, learning_rate=0.05, max_depth=4, subsample=0.8` | — |
-| M7 | `M7_AdaBoost Classifier` | `n_estimators=300, learning_rate=0.05`, depth-1 stumps | — |
-| M8 | `M8_Extra Trees Classifier` | `n_estimators=500, max_depth=None` | — |
-| M9 | `M9_Logistic Regression` | `LogisticRegression(C=1.0)` | StandardScaler |
+| M4 | `M4_SVM` | `SVC(kernel="rbf", C=1)` | StandardScaler |
+| M5 | `M5_Gradient_Boosting` | `n_estimators=200, learning_rate=0.05, max_depth=3` | — |
+| M6 | `M6_XGBoost` | `n_estimators=300, learning_rate=0.05, max_depth=4, subsample=0.8` | — |
+| M7 | `M7_AdaBoost` | `n_estimators=300, learning_rate=0.05`, depth-1 stumps | — |
+| M8 | `M8_Extra_Trees` | `n_estimators=500, max_depth=None` | — |
+| M9 | `M9_Logistic_Regression` | `LogisticRegression(C=1.0)` | StandardScaler |
 | M10 | `M10_LightGBM` | `n_estimators=500, learning_rate=0.05, subsample=0.8` | — |
 | M11 | `M11_CatBoost` | `iterations=500, learning_rate=0.05, depth=6` | — |
 
@@ -143,7 +143,7 @@ Scalers are fitted on the training split only and saved next to the model (`*_sc
 scripts transform unseen data correctly.
 
 <div align="center">
-  <img src="models/M7_AdaBoost Classifier/confusion_matrix.png" alt="AdaBoost confusion matrix" width="360" />
+  <img src="models/M7_AdaBoost/confusion_matrix.png" alt="AdaBoost confusion matrix" width="360" />
   <br />
   <sub>AdaBoost — the best model: 32 of 33 disease cases found, 8 false alarms out of 28 healthy patients.</sub>
 </div>
@@ -156,7 +156,7 @@ scripts transform unseen data correctly.
 heart-disease-prediction/
 ├── assets/                      # README banner, comparison chart, footer
 ├── models/
-│   ├── M1_Decision Tree/
+│   ├── M1_Decision_Tree/
 │   │   ├── Decision_Tree_train.py
 │   │   ├── Decision_Tree_test.py
 │   │   ├── Decision_Tree_model.pkl
@@ -168,6 +168,7 @@ heart-disease-prediction/
 ├── heart_train.xlsx             # 242 rows
 ├── heart_test.xlsx              # 61 rows
 ├── requirements.txt
+├── LICENSE                      # MIT
 └── README.md
 ```
 
@@ -201,16 +202,16 @@ python eda.py
 
 ```bash
 # AdaBoost — the best model
-python "models/M7_AdaBoost Classifier/AdaBoost_train.py"
-python "models/M7_AdaBoost Classifier/AdaBoost_test.py"
+python models/M7_AdaBoost/AdaBoost_train.py
+python models/M7_AdaBoost/AdaBoost_test.py
 
 # A scaled model
-python models/M3_KNN/KNN.train.py
-python models/M3_KNN/KNN.test.py
+python models/M3_KNN/KNN_train.py
+python models/M3_KNN/KNN_test.py
 ```
 
-Each `_test.py` overwrites `results.txt` and `confusion_matrix.png` in its own folder. Some folders
-contain spaces or CPU names, so quote the paths on Windows.
+Each `_test.py` overwrites `results.txt` and `confusion_matrix.png` in its own folder. Folder and file
+names contain no spaces, so no quoting is needed on Windows.
 
 ### Reproduce every model
 
@@ -237,6 +238,14 @@ done
   than regenerated in CI.
 - **Not a medical device.** This is coursework on a public dataset — it must not be used for real
   diagnosis.
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE) — free to use, modify and share with attribution.
+
+The dataset is redistributed from the public UCI / Kaggle release and keeps its original terms.
 
 ---
 
